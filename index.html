@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdPilot — From intake form to ad drafts in seconds</title>
+<meta name="description" content="Turn a client intake form into ready-to-review ad drafts. A demo product concept for small business marketing. Built as a work sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#0a231c; --forest-2:#0f2f26; --cream:#f4f0e4; --lime:#c9f27c;
+    --muted:#93a89e; --line:rgba(244,240,228,.14); --ink:#122019;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--forest);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  .demo{background:var(--lime);color:#122019;font:600 12px/1 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;text-align:center;padding:7px 12px}
+  .nav{display:flex;align-items:center;gap:30px;min-height:76px;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.02em;font-size:19px}
+  .logo svg{width:26px;height:26px;color:var(--lime)}
+  .nav nav{margin-left:auto;display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .nav nav a{text-decoration:none}
+  .nav nav a:hover{color:var(--cream)}
+  .nav .cta{background:var(--lime);color:#122019;text-decoration:none;font-weight:600;font-size:14px;padding:10px 15px}
+  .hero{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center;padding:72px 0 80px}
+  .eyebrow{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--lime)}
+  h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(44px,5.4vw,74px);line-height:1.02;letter-spacing:-.03em;margin:20px 0 22px}
+  h1 em{font-style:italic;color:var(--lime)}
+  .hero p{color:var(--muted);font-size:17px;max-width:44ch;margin:0 0 30px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:14px;padding:12px 18px;background:var(--lime);color:#122019}
+  .btn:hover{background:#d9ffa6}
+  .link{font-size:14px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .link:hover{color:var(--cream)}
+  .proof{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font:12px/1.4 "JetBrains Mono",monospace}
+  .proof b{display:block;color:var(--cream);font:600 22px/1 Inter,sans-serif;margin-bottom:4px}
+
+  .app{background:var(--cream);color:var(--ink);border:1px solid #d9d3c1;box-shadow:18px 18px 0 rgba(0,0,0,.22);position:relative}
+  .app-top{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid #ddd6c4;background:#ece6d5}
+  .dot{width:8px;height:8px;border-radius:50%;background:#c6bfae}
+  .app-url{margin-left:10px;font:11px/1 "JetBrains Mono",monospace;color:#7c7666;background:#f6f2e7;border:1px solid #ddd6c4;padding:5px 10px;flex:1}
+  .app-body{display:grid;grid-template-columns:.9fr 1.1fr;min-height:400px}
+  .form-side{padding:22px;border-right:1px solid #ddd6c4}
+  .app-label{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#8a8372;margin:0 0 7px}
+  .app h3{margin:0 0 16px;font:600 20px/1.2 Inter,sans-serif;letter-spacing:-.02em}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:11px;font-weight:600;color:#5f5a4c;margin-bottom:4px}
+  .field input,.field select{width:100%;border:1px solid #ccc4b0;background:#fbf8ef;padding:8px 10px;font:14px/1.3 Inter,sans-serif;color:#1b1a15;border-radius:0;outline:none}
+  .field input:focus,.field select:focus{border-color:#3e5b4c;box-shadow:0 0 0 2px rgba(62,91,76,.15)}
+  .generate{width:100%;border:0;background:var(--forest);color:var(--cream);font:600 13px/1 Inter,sans-serif;padding:11px;cursor:pointer;margin-top:5px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .generate:hover{background:var(--forest-2)}
+  .generate svg{width:14px;height:14px}
+  .tiny{font-size:10px;color:#8a8372;margin:8px 0 0;line-height:1.4}
+  .preview-side{padding:22px;background:#eef0e3;display:flex;flex-direction:column}
+  .preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .preview-head span{font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#6c7562}
+  .pulse{display:inline-flex;align-items:center;gap:5px;font:10px/1 "JetBrains Mono",monospace;color:#3d6b4d}
+  .pulse::before{content:"";width:5px;height:5px;border-radius:50%;background:#4c9a63}
+  .ad-card{border:1px solid #d2d5c3;background:#fbfaf2;padding:14px;margin-bottom:9px}
+  .ad-card .ch{font:600 9px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7e8571;display:flex;justify-content:space-between;gap:8px}
+  .ad-card h4{margin:7px 0 5px;font:600 14px/1.35 Inter,sans-serif;color:#1b1a15;letter-spacing:-.01em}
+  .ad-card p{margin:0;font-size:12px;line-height:1.45;color:#5a5d4f}
+  .ad-card .foot{margin-top:8px;font:10px/1 "JetBrains Mono",monospace;color:#929780;display:flex;justify-content:space-between}
+  .review{border-top:1px dashed #c7cab6;margin-top:auto;padding-top:10px;font-size:10px;color:#727966;display:flex;gap:6px;align-items:center}
+  .review svg{width:12px;height:12px;flex:none}
+
+  section{padding:86px 0;border-top:1px solid var(--line)}
+  .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+  .sec-head h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(34px,4.2vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0}
+  .sec-head p{margin:0;color:var(--muted);max-width:42ch;font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .step{padding:28px 26px 0;border-left:1px solid var(--line)}
+  .step:first-child{border-left:0;padding-left:0}
+  .step .n{font:500 11px/1 "JetBrains Mono",monospace;color:var(--lime);letter-spacing:.1em}
+  .step h3{font-family:Fraunces,serif;font-size:25px;font-weight:500;margin:14px 0 8px;letter-spacing:-.01em}
+  .step p{color:var(--muted);font-size:14px;margin:0;max-width:34ch}
+  .features{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .features h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.02em;margin:0 0 20px}
+  .features .lede{color:var(--muted);max-width:42ch}
+  .list{border-top:1px solid var(--line)}
+  .list div{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .list .k{font:500 11px/1.6 "JetBrains Mono",monospace;color:var(--lime)}
+  .list h4{margin:0 0 3px;font-size:15px;font-weight:600}
+  .list p{margin:0;color:var(--muted);font-size:13px;max-width:44ch}
+  .band{background:var(--lime);color:#122019;padding:64px 0}
+  .band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+  .band h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(34px,5vw,64px);line-height:.98;letter-spacing:-.03em;margin:0;max-width:16ch}
+  .band p{margin:0;max-width:36ch;font-size:14px}
+  .band .btn{background:#122019;color:var(--cream)}
+  .band .btn:hover{background:#20362b}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:12px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+  footer a{color:var(--muted)}
+  @media(max-width:900px){
+    .nav nav{display:none}
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:48px}
+    .app-body{grid-template-columns:1fr}
+    .form-side{border-right:0;border-bottom:1px solid #ddd6c4}
+    .sec-head,.features{grid-template-columns:1fr;gap:26px}
+    .steps{grid-template-columns:1fr}
+    .step{border-left:0;border-top:1px solid var(--line);padding:22px 0}
+    .step:first-child{border-top:0}
+    section{padding:60px 0}
+    .band .wrap{display:block}
+    .band .btn{margin-top:22px}
+  }
+</style>
+</head>
+<body>
+<div class="demo">Demo product concept — built as a work sample, not a live service</div>
+<div class="wrap"><div class="nav">
+  <a class="logo" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg>
+    AdPilot
+  </a>
+  <nav><a href="#how">How it works</a><a href="#features">What you get</a><a href="#demo">Live demo</a></nav>
+  <a class="cta" href="#demo">Try the form</a>
+</div></div>
+
+<header><div class="wrap hero">
+  <div>
+    <div class="eyebrow">Intake → first draft</div>
+    <h1>Your client form,<br>turned into <em>ad drafts</em> before the coffee cools.</h1>
+    <p>Small businesses don't need another dashboard. They need the first draft written. AdPilot takes what they already told you and turns it into review-ready copy for Meta, Google and email.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#demo">Open the demo
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="#how">See the workflow</a>
+    </div>
+    <div class="proof">
+      <div><b>3</b>channels per brief</div>
+      <div><b>20s</b>to first draft</div>
+      <div><b>1</b>human review step</div>
+    </div>
+  </div>
+
+  <div class="app" id="demo">
+    <div class="app-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="app-url">app.adpilot.demo/briefs/new</span></div>
+    <div class="app-body">
+      <div class="form-side">
+        <p class="app-label">New client brief</p>
+        <h3>Tell us the basics.</h3>
+        <form id="ad-form">
+          <div class="field"><label for="biz">Business name</label><input id="biz" value="Northline Plumbing" autocomplete="off"></div>
+          <div class="field"><label for="svc">What they do</label><input id="svc" value="emergency plumbing and drain repair" autocomplete="off"></div>
+          <div class="field"><label for="city">Service area</label><input id="city" value="Durham, NC" autocomplete="off"></div>
+          <div class="field"><label for="offer">Current offer</label>
+            <select id="offer">
+              <option>Free camera inspection with any drain clean</option>
+              <option>$50 off first service</option>
+              <option>Same-day emergency callouts</option>
+            </select>
+          </div>
+          <button class="generate" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            Draft my ads
+          </button>
+          <p class="tiny">Demo only. Nothing leaves this page — the drafts are generated in your browser.</p>
+        </form>
+      </div>
+      <div class="preview-side">
+        <div class="preview-head"><span>Review queue</span><span class="pulse">draft ready</span></div>
+        <div id="ad-output"></div>
+        <div class="review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          Human review before anything is published. Always.
+        </div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head">
+    <h2>One brief in. Three useful drafts out.</h2>
+    <p>Built for the way small agencies actually work: the client fills a form, someone turns it into copy, the client approves it. AdPilot compresses the middle step without removing the human.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">STEP 01</div><h3>The client fills the form</h3><p>Business, service, area, offer. The same intake you already run — no new portal to teach them.</p></div>
+    <div class="step"><div class="n">STEP 02</div><h3>The draft gets written</h3><p>Short-form social, search copy and a follow-up email, each tuned to its channel instead of copy-pasted.</p></div>
+    <div class="step"><div class="n">STEP 03</div><h3>You review and send</h3><p>Edit in place, leave notes, export. Nothing publishes without a person pressing the button.</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap features">
+  <div>
+    <div class="eyebrow">What you get</div>
+    <h2>Copy that sounds like the business, not the tool.</h2>
+    <p class="lede">The intake already contains the voice: the services they're proud of, the town they serve, the offer they're running. AdPilot uses those details instead of generic marketing filler.</p>
+    <p class="lede" style="margin-top:16px">Every draft shows character counts and a channel label, so you know what fits before you paste it anywhere.</p>
+  </div>
+  <div class="list">
+    <div><span class="k">01</span><div><h4>Channel-aware drafts</h4><p>Meta primary text, a Google search headline and description, and a short follow-up email — not the same paragraph three times.</p></div></div>
+    <div><span class="k">02</span><div><h4>Local details kept intact</h4><p>City, service area and offer are inserted as facts, not paraphrased into something the client never said.</p></div></div>
+    <div><span class="k">03</span><div><h4>Human approval built in</h4><p>A draft is a draft. The review step is part of the product, not a disclaimer hidden in the footer.</p></div></div>
+    <div><span class="k">04</span><div><h4>No new stack required</h4><p>Works as a standalone form or sits behind an existing site. Export plain text and paste it wherever the client publishes.</p></div></div>
+  </div>
+</div></section>
+
+<div class="band"><div class="wrap">
+  <h2>Give it your website. Get the first draft.</h2>
+  <div>
+    <p>This concept was built around a real brief: a small business form feeding an AI writer, with a person reviewing every line before it goes out.</p>
+    <a class="btn" style="margin-top:16px" href="#demo">Try the demo again</a>
+  </div>
+</div></div>
+
+<footer><div class="wrap">
+  <span>AdPilot · Demo concept, not a real product.</span>
+  <span>Built as a work sample. No data is collected.</span>
+  <a href="../">All demos</a>
+</div></footer>
+
+<script>
+  const form = document.getElementById('ad-form');
+  const out = document.getElementById('ad-output');
+  const esc = (s) => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function render() {
+    const biz = document.getElementById('biz').value.trim() || 'Your client';
+    const svc = document.getElementById('svc').value.trim() || 'their service';
+    const city = document.getElementById('city').value.trim() || 'the local area';
+    const offer = document.getElementById('offer').value;
+
+    const ads = [
+      { ch: 'Meta ad', head: `${city}: ${offer}`, body: `${biz} handles ${svc} without the runaround. Local, licensed and on call when you need them. ${offer} — book this week.` },
+      { ch: 'Google search', head: `${svc} in ${city}`, body: `Need ${svc}? ${biz} serves ${city} with upfront pricing and same-week availability. ${offer}.` },
+      { ch: 'Follow-up email', head: `A quick note from ${biz}`, body: `Hi — thanks for reaching out about ${svc}. We cover ${city} and can get you on the schedule this week. ${offer}. Reply to this email and we'll find a time.` }
+    ];
+
+    out.innerHTML = ads.map(a => `
+      <article class="ad-card">
+        <div class="ch"><span>${a.ch}</span><span>${a.body.length} chars</span></div>
+        <h4>${esc(a.head)}</h4>
+        <p>${esc(a.body)}</p>
+        <div class="foot"><span>Draft · needs review</span><span>${a.ch === 'Google search' ? '30 / 90' : '—'}</span></div>
+      </article>`).join('');
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); render(); });
+  render();
+</script>
+</body>
+</html>
